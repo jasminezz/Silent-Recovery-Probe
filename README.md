@@ -6,8 +6,8 @@ production schema but no production data. Raw traces of the studied deployment a
 
 ## Contents
 - `pipeline/`: the scripts behind the paper's numbers. `stats.py` (dashboard, execution and output rates),
-  `replication.py` (masking factor per disjoint cell, exact Wilson-inverted intervals), `cron_probe.py` and
-  `probe_replay.py` (schedule inference and the strictly forward-in-time probe replay), `playbook_backtest.py`,
+  `replication.py` (masking factor per disjoint cell, inverted Wilson score intervals), `cron_probe.py` and
+  `probe_replay.py` (schedule inference and legacy retrospective summary), `playbook_backtest.py`,
   `sample_annotation.py`, `sample_ext.py`, `sample_ext3.py` (the three stratified sampling batches, seeds 42/43/44),
   `annotate_llm.py`, `annotate_ext*.py` (Tier-1 LLM annotator), `excerpt_rct*.py` (600 vs 2,000-character excerpt
   experiment), `replication_illusion.py` (illusion share per cell), `silence_detector.py`, `saturation.py`
@@ -22,7 +22,7 @@ production schema but no production data. Raw traces of the studied deployment a
 - `checks/fab_detect_v2.py`: the number-provenance check that compares each reported number with the turn's tool
   outputs (deterministic; no LLM).
 - `codebook/`: Appendix A (English), the delivery-line clarification and the original codebook (Chinese), and
-  Appendix D (probe schedule inference).
+  Appendix E (probe schedule inference).
 - `prompts/`: the Tier-1 annotator prompt and the rules and label definitions given to the independent experts
   (Chinese, as used).
 - `synthetic/`: `make_synthetic.py` writes a synthetic `data/turns.db` (about 70K turns over 49 days) and the
@@ -46,6 +46,8 @@ Python 3.8+, standard library only.
     python3 probe_forward_replay.py
 
 Results are written to `analysis/`. The synthetic rates are set near the paper's, not equal to them.
+
+For Table 3 use pipeline/probe_forward_replay.py. The median per check includes zero-alert dates. The conditional median covers only checks with alerts. The legacy probe_replay.py uses hindsight windows. Its lag is measured from window closure. Week keys named by_iso_week use %W (Monday-based, week 00 before the first Monday).
 
 ## Run on your own deployment
 Build `data/turns.db` with the 24-column schema in `pipeline/parse.py`. To sample from Langfuse, set `LF_HOST`,

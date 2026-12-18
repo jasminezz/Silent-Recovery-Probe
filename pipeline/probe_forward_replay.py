@@ -58,9 +58,14 @@ if lags: print('lag days (gap start -> alert) median',lags[len(lags)//2],'p90',l
 hk={(w[0],w[1]) for w in hind}
 fa=[a for a in alerts if (a[1],a[2]) not in hk]
 print('forward alerts with no hindsight counterpart',len(fa),'of',len(alerts))
-print('alerts per day median', sorted(collections.Counter(a[0] for a in alerts).values())[len(set(a[0] for a in alerts))//2] if alerts else 0)
+from statistics import median
+counts = collections.Counter(a[0] for a in alerts)
+summary = dict(checks=len(cutoffs), alerting_checks=len(counts), total=len(alerts),
+               median_per_check=median([counts[t] for t in cutoffs]) if cutoffs else None,
+               median_when_alerting=median(counts.values()) if counts else None)
+print('daily replay:', summary)
 out=sys.argv[1] if len(sys.argv)>1 else 'analysis/probe_forward_replay.json'
-json.dump({'hind':hind,'alerts':alerts,'undetected':undet},open(out,'w'))
+json.dump({'summary':summary,'hind':hind,'alerts':alerts,'undetected':undet},open(out,'w'))
 # detection delay as reported in the paper: from the first expected-but-missing firing
 # (gap start + the duty's median gap) to the alert, over detected hindsight windows
 lagx=[];kinds=collections.Counter()
