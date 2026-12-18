@@ -1,0 +1,4 @@
+\section{Probe Schedule Inference}\label{app:probe}
+
+Bursts within 30\,min collapse to one firing. Recurring inter-firing gap classes --- nightly, weekend, multi-slot --- count as schedule if they recur $\geq$3 times and cover $\geq$10\% of gap time, which excludes test-phase noise. Missed firings are counted against the nearest schedule class. The estimator's biases run in both directions: young tasks over-count misses (a weekend pattern needs three observations before it registers as schedule), while gaps outside a task's active span are not counted at all. We therefore report probe availability as an operational indicator, not a bound, and never difference it against the naive rate.
+

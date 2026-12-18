@@ -1,0 +1,20 @@
+\section{Annotation Codebook}\label{app:codebook}
+
+\textbf{Success population} ($S{=}1$; does the turn deserve its flag?):
+\texttt{ok} --- the answer addresses the request with visible grounding (tool results cited, concrete data, or a well-posed clarification).
+\texttt{silent\_fabrication} --- fluent, confident content unsupported by any tool result (``here is the data'' with no retrieval).
+\texttt{silent\_incomplete} --- claims completion but the task's main body was never performed.
+\texttt{silent\_misread} --- answers a different question than the one asked.
+\texttt{degraded\_honest} --- partial completion \emph{with disclosed} limits (permission walls, missing data, absent attachments); benign by definition.
+\texttt{unjudgeable} --- the trace's 4{,}000-character output cap hides the turn's ending.
+
+\textbf{Failure population} ($S{=}0$, output present; what did ``recovery'' deliver?):
+\texttt{recovery\_full} --- the output fully answers despite the error flag.
+\texttt{recovery\_partial} --- genuine partial value: key intermediate findings, substantive progress reports, honest blocker explanations, or well-posed clarifying questions.
+\texttt{recovery\_illusion} --- output exists but answers nothing: process narration (``let me query\ldots''), promises, or content displaced from another request.
+\texttt{fail\_visible} --- no output; the user saw the failure.
+
+\textbf{Adjudication criterion.} Only what the user actually received counts as delivery. Narration, mid-monologue facts, generated-but-unsent artifacts, and intentions do not. Scheduled turns deliver only what reaches the push layer.
+
+\textbf{Human verification and the delivery line.} The human anchor combined a verdict-review pass (consequential judgments) with a 40-turn blind set that two domain experts labeled independently, without sight of machine labels; they differed on 2 turns and reconciled both. On the blind set, first-pass human--machine agreement was 32\% ($\kappa{=}0.02$): \emph{both} experts, like the LLM annotator, initially credited ``partial value'' to turns that queried data and reported intermediate results but delivered no final artifact. Fixing the criterion --- \emph{only what reaches the user counts}; a delivered progress report or honest blocker is partial value, an undelivered generation is not --- raised agreement to 94.6\% ($\kappa{=}0.78$), in a re-scoring pass no longer blind to the machine labels. Two boundary rulings anchor the codebook: a delivered progress report with an ETA counts as \texttt{recovery\_partial}; a claim of ``sent'' unbacked by any tool round-trip counts as \texttt{silent\_incomplete}.
+

@@ -1,0 +1,6 @@
+stratum,population,sample,confirmed_silent
+Human request,116920,668,3
+Exec-completion notice,2882,24,6
+Heartbeat,6133,35,2
+Scheduled duty,13440,72,2
+Other system message,29,1,0

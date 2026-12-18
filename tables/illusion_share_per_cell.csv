@@ -1,0 +1,15 @@
+partition,cell,output_bearing_failures,illusion,partial,full,I,I_ci_low,I_ci_high
+pooled,ALL,649,593,33,23,0.9137,0.8896,0.933
+by_error_class,aborted,224,221,1,2,0.9866,0.9614,0.9954
+by_error_class,idle_timeout,386,342,25,19,0.886,0.8504,0.914
+by_error_class,other,36,29,7,0,0.8056,0.6497,0.9025
+by_error_class,context,3,1,0,2,0.3333,0.0615,0.7923
+by_traffic_class,cron,274,271,0,3,0.9891,0.9683,0.9963
+by_traffic_class,user,368,320,33,15,0.8696,0.8313,0.9002
+by_traffic_class,system,7,2,0,5,0.2857,0.0822,0.6411
+by_iso_week,2026-23,157,142,12,3,0.9045,0.8484,0.9412
+by_iso_week,2026-25,99,83,9,7,0.8384,0.7535,0.898
+by_iso_week,2026-27,153,148,1,4,0.9673,0.9258,0.986
+by_iso_week,2026-26,96,85,5,6,0.8854,0.8064,0.9348
+by_iso_week,2026-24,74,68,4,2,0.9189,0.8342,0.9623
+by_iso_week,2026-28,64,62,1,1,0.9688,0.893,0.9914
